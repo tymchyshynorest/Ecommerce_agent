@@ -1,0 +1,141 @@
+{
+    "tools": [
+      {
+        "tool_name": "schedule_viewing",
+        "description": "Schedule a property viewing with agent and user details",
+        "parameters": {
+          "property_id": {
+            "type": "string",
+            "description": "ID of the property to view",
+            "required": true
+          },
+          "viewing_date": {
+            "type": "string",
+            "description": "Date for viewing (YYYY-MM-DD format)",
+            "required": true
+          },
+          "viewing_time": {
+            "type": "string",
+            "description": "Time for viewing (HH:MM format)",
+            "required": true
+          },
+          "user_name": {
+            "type": "string",
+            "description": "Full name of the person attending",
+            "required": true
+          },
+          "user_email": {
+            "type": "string",
+            "description": "Email address for confirmation",
+            "required": true
+          },
+          "user_phone": {
+            "type": "string",
+            "description": "Phone number for contact",
+            "required": false
+          },
+          "additional_attendees": {
+            "type": "integer",
+            "description": "Number of additional people attending",
+            "required": false,
+            "default": 0
+          }
+        },
+        "returns": {
+          "viewing_id": "unique identifier for the scheduled viewing",
+          "confirmation_sent": "whether confirmation was sent to user",
+          "agent_contact": "contact information for the property agent"
+        },
+        "required_permissions": ["viewing_scheduling"],
+        "domain_support": ["real_estate"]
+      },
+      {
+        "tool_name": "place_order",
+        "description": "Place a food delivery order with restaurant",
+        "parameters": {
+          "restaurant_id": {
+            "type": "string",
+            "description": "ID of the restaurant to order from",
+            "required": true
+          },
+          "items": {
+            "type": "array",
+            "description": "List of menu items to order",
+            "required": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "item_id": "string",
+                "quantity": "number",
+                "special_instructions": "string"
+              }
+            }
+          },
+          "delivery_address": {
+            "type": "string",
+            "description": "Full delivery address",
+            "required": true
+          },
+          "payment_method": {
+            "type": "string",
+            "description": "Payment method to use",
+            "required": false,
+            "default": "card"
+          }
+        },
+        "returns": {
+          "order_id": "unique order identifier",
+          "estimated_delivery": "estimated delivery time",
+          "total_amount": "total order cost",
+          "order_status": "current status of the order"
+        },
+        "required_permissions": ["order_placement"],
+        "domain_support": ["food_delivery"]
+      },
+      {
+        "tool_name": "book_appointment",
+        "description": "Book healthcare appointment with provider",
+        "parameters": {
+          "provider_id": {
+            "type": "string",
+            "description": "ID of healthcare provider",
+            "required": true
+          },
+          "appointment_type": {
+            "type": "string",
+            "description": "Type of appointment needed",
+            "required": true
+          },
+          "preferred_date": {
+            "type": "string",
+            "description": "Preferred date for appointment",
+            "required": true
+          },
+          "preferred_time": {
+            "type": "string",
+            "description": "Preferred time slot",
+            "required": false
+          },
+          "patient_details": {
+            "type": "object",
+            "description": "Basic patient information",
+            "required": true,
+            "properties": {
+              "name": "string",
+              "date_of_birth": "string",
+              "nhs_number": "string"
+            }
+          }
+        },
+        "returns": {
+          "appointment_id": "unique appointment identifier",
+          "confirmed_time": "confirmed appointment date and time",
+          "provider_details": "healthcare provider information",
+          "preparation_instructions": "any preparation requirements"
+        },
+        "required_permissions": ["appointment_booking"],
+        "domain_support": ["healthcare"]
+      }
+    ],
+    "version": "1.0.0"
+  }

@@ -1,0 +1,41 @@
+{
+    "api_name": "rightmove",
+    "base_url": "https://api.rightmove.com/v1",
+    "endpoints": {
+      "property_search": "/properties/search",
+      "property_details": "/properties/{property_id}",
+      "schedule_viewing": "/viewings/schedule",
+      "property_valuation": "/valuation",
+      "area_insights": "/areas/insights"
+    },
+    "authentication": {
+      "type": "bearer_token",
+      "token_env_var": "RIGHTMOVE_API_KEY",
+      "header_name": "Authorization"
+    },
+    "rate_limits": {
+      "requests_per_minute": 60,
+      "requests_per_hour": 1000
+    },
+    "timeout": 30,
+    "retry_attempts": 3,
+    "default_parameters": {
+      "search": {
+        "pageSize": 20,
+        "sortType": "price",
+        "numberOfPropertiesPerPage": 20
+      }
+    },
+    "response_mapping": {
+      "properties": "properties",
+      "total_results": "resultCount",
+      "property_id": "id",
+      "price": "price.amount",
+      "address": "displayAddress"
+    },
+    "error_handling": {
+      "retryable_errors": [500, 502, 503, 504],
+      "client_errors": [400, 401, 403, 404],
+      "rate_limit_headers": ["X-RateLimit-Limit", "X-RateLimit-Remaining"]
+    }
+  }

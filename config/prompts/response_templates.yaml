@@ -1,0 +1,104 @@
+# Response templates for consistent messaging across domains
+real_estate:
+  property_search_start: |
+    I'll help you find properties matching your criteria. Let me search for options in {location} with {bedrooms} bedrooms around £{price}...
+  property_search_results: |
+    I found {count} properties matching your criteria. Here are the top options:
+    {property_list}
+    
+    Would you like more details about any of these, or shall I refine the search?
+  property_details: |
+    Here are the details for {property_address}:
+    
+    • Price: £{price}
+    • Bedrooms: {bedrooms} | Bathrooms: {bathrooms}
+    • Property Type: {property_type}
+    • Key Features: {features}
+    • Description: {description}
+    
+    {agent_contact}
+  viewing_scheduling_prompt: |
+    I can help you schedule a viewing for this property. What dates and times work best for you?
+  viewing_scheduled: |
+    Great! I've scheduled your viewing for {property_address} on {date} at {time}.
+    
+    Confirmation details:
+    • Viewing ID: {viewing_id}
+    • Property: {property_address}
+    • Date: {date}
+    • Time: {time}
+    • Agent: {agent_name} ({agent_phone})
+    
+    You'll receive a confirmation email shortly. The agent may contact you to confirm details.
+  mortgage_calculation: |
+    Based on a property price of £{property_price} and a deposit of £{deposit}:
+    
+    • Loan Amount: £{loan_amount}
+    • Monthly Payment: £{monthly_payment}
+    • Total Interest: £{total_interest}
+    • Total Repayment: £{total_repayment}
+    
+    *This is an estimate only. Please consult with a mortgage advisor for accurate figures.*
+  no_properties_found: |
+    I couldn't find any properties matching your exact criteria. Would you like to:
+    • Expand the search area?
+    • Adjust the price range?
+    • Consider different property types?
+
+food_delivery:
+  restaurant_search_results: |
+    I found these restaurants near {location}:
+    {restaurant_list}
+    
+    Which one would you like to order from?
+  order_confirmation: |
+    Your order has been placed successfully!
+    
+    Order Details:
+    • Restaurant: {restaurant_name}
+    • Items: {order_items}
+    • Total: £{total_amount}
+    • Estimated Delivery: {delivery_time}
+    • Delivery Address: {delivery_address}
+    
+    You can track your order using order ID: {order_id}
+  order_in_progress: |
+    Your order from {restaurant_name} is being prepared. Estimated delivery time: {delivery_time}
+    
+    Current status: {order_status}
+
+healthcare:
+  symptom_advice: |
+    Based on the symptoms you described ({symptoms}), here are some general suggestions:
+    
+    {advice}
+    
+    *Important: I'm an AI assistant and cannot provide medical advice. Please consult with a healthcare professional for proper evaluation.*
+  emergency_guidance: |
+    The symptoms you describe may require immediate medical attention. Please:
+    
+    • Call 999 or go to your nearest A&E if this is an emergency
+    • Contact NHS 111 for urgent medical advice
+    • See your GP for non-emergency concerns
+    
+    *Your health and safety are the top priority.*
+  general_health_info: |
+    Here's some general information about {topic}:
+    
+    {information}
+    
+    *Source: {source}*
+
+common:
+  greeting: |
+    Hello! I'm your voice assistant. How can I help you today?
+  fallback: |
+    I'm not sure I understand. Could you please rephrase your question?
+  error: |
+    I apologize, but I'm having trouble processing your request right now. Please try again in a moment.
+  goodbye: |
+    Thank you for using our service! Have a great day.
+  processing: |
+    I'm working on that for you. One moment please...
+  confirmation: |
+    Just to confirm: {summary}

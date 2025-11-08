@@ -1,0 +1,102 @@
+{
+    "tools": [
+      {
+        "tool_name": "search_properties",
+        "description": "Search for properties based on location, price, bedrooms, and other criteria",
+        "parameters": {
+          "location": {
+            "type": "string",
+            "description": "Location to search in (e.g., 'London', 'Manchester')",
+            "required": true
+          },
+          "min_price": {
+            "type": "number",
+            "description": "Minimum price in GBP",
+            "required": false
+          },
+          "max_price": {
+            "type": "number", 
+            "description": "Maximum price in GBP",
+            "required": false
+          },
+          "bedrooms": {
+            "type": "integer",
+            "description": "Number of bedrooms required",
+            "required": false
+          },
+          "property_type": {
+            "type": "string",
+            "description": "Type of property (e.g., 'flat', 'house', 'apartment')",
+            "required": false
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return",
+            "required": false,
+            "default": 10
+          }
+        },
+        "returns": {
+          "count": "number of properties found",
+          "properties": "array of property objects with details"
+        },
+        "required_permissions": ["property_search"],
+        "domain_support": ["real_estate"]
+      },
+      {
+        "tool_name": "search_restaurants",
+        "description": "Search for restaurants by location and cuisine type",
+        "parameters": {
+          "location": {
+            "type": "string",
+            "description": "Delivery location or area",
+            "required": true
+          },
+          "cuisine": {
+            "type": "string",
+            "description": "Type of cuisine (e.g., 'Italian', 'Chinese', 'Indian')",
+            "required": false
+          },
+          "price_range": {
+            "type": "string",
+            "description": "Price range indicator (e.g., '£', '££', '£££')",
+            "required": false
+          }
+        },
+        "returns": {
+          "count": "number of restaurants found",
+          "restaurants": "array of restaurant objects with details"
+        },
+        "required_permissions": ["restaurant_search"],
+        "domain_support": ["food_delivery"]
+      },
+      {
+        "tool_name": "search_nhs_services",
+        "description": "Search for NHS services and healthcare providers",
+        "parameters": {
+          "service_type": {
+            "type": "string",
+            "description": "Type of service needed (e.g., 'GP', 'dentist', 'pharmacy')",
+            "required": true
+          },
+          "location": {
+            "type": "string",
+            "description": "Location to search in",
+            "required": true
+          },
+          "urgency": {
+            "type": "string",
+            "description": "Urgency level (e.g., 'routine', 'urgent', 'emergency')",
+            "required": false
+          }
+        },
+        "returns": {
+          "services": "array of healthcare service providers",
+          "emergency_contacts": "relevant emergency contact information"
+        },
+        "required_permissions": ["healthcare_search"],
+        "domain_support": ["healthcare"]
+      }
+    ],
+    "version": "1.0.0"
+  }

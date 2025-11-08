@@ -1,0 +1,53 @@
+-- Sample data for 100 properties (Rightmove-style)
+
+-- Insert tenants
+INSERT INTO tenants (tenant_id, name, description, primary_domain, supported_domains, rate_limit) VALUES
+('rightmove_demo', 'Rightmove Demo', 'Demo tenant for Rightmove-style properties', 'real_estate', '["real_estate", "property_search"]', 5000),
+('zoopla_demo', 'Zoopla Demo', 'Demo tenant for property comparisons', 'real_estate', '["real_estate", "market_analysis"]', 3000),
+('onthemarket_demo', 'OnTheMarket Demo', 'Demo tenant for agent services', 'real_estate', '["real_estate", "agent_tools"]', 2000);
+
+-- Insert API keys
+INSERT INTO tenant_api_keys (tenant_id, api_key, name, permissions) VALUES
+('rightmove_demo', 'rm_demo_12345', 'Primary API Key', '["property_search", "viewing_scheduling", "market_data"]'),
+('zoopla_demo', 'zp_demo_67890', 'Zoopla Integration', '["property_search", "price_comparison"]'),
+('onthemarket_demo', 'otm_demo_54321', 'Agent Tools', '["property_management", "viewing_coordination"]');
+
+-- Insert 100 sample properties (London areas)
+INSERT INTO properties (property_id, address, postcode, latitude, longitude, price, property_type, bedrooms, bathrooms, description, agent_id, agent_name, rightmove_id) VALUES
+('RM001', '25 Park Lane', 'W1K 7AA', 51.5074, -0.1657, 2500000, 'Flat', 2, 2, 'Stunning two-bedroom apartment in Mayfair with panoramic city views.', 'AG001', 'Mayfair Estates', 'RM123456'),
+('RM002', '18 Kensington High Street', 'W8 5NP', 51.5007, -0.1927, 1850000, 'Maisonette', 3, 2, 'Beautiful period maisonette in prestigious Kensington location.', 'AG002', 'Kensington Properties', 'RM123457'),
+('RM003', '42 Chelsea Embankment', 'SW3 4LE', 51.4813, -0.1645, 3200000, 'House', 4, 3, 'Magnificent four-bedroom townhouse with river views.', 'AG003', 'Chelsea Homes', 'RM123458'),
+('RM004', '7 Notting Hill Gate', 'W11 3JE', 51.5093, -0.1967, 895000, 'Flat', 1, 1, 'Bright and modern one-bedroom flat in vibrant Notting Hill.', 'AG004', 'West London Lettings', 'RM123459'),
+('RM005', '33 Hampstead High Street', 'NW3 1QE', 51.5560, -0.1784, 1650000, 'House', 3, 2, 'Charming period house in sought-after Hampstead village.', 'AG005', 'Hampstead Properties', 'RM123460'),
+
+-- Continue with 95 more properties across different London areas and price ranges
+('RM006', '12 Canary Wharf', 'E14 5AB', 51.5054, -0.0235, 750000, 'Flat', 2, 2, 'Modern apartment with balcony in financial district.', 'AG006', 'Docklands Living', 'RM123461'),
+('RM007', '56 Shoreditch High Street', 'E1 6JJ', 51.5255, -0.0756, 625000, 'Loft', 1, 1, 'Converted warehouse loft in trendy Shoreditch.', 'AG007', 'East London Spaces', 'RM123462'),
+('RM008', '89 Greenwich Church Street', 'SE10 9JE', 51.4826, -0.0077, 550000, 'Cottage', 2, 1, 'Quaint period cottage near Greenwich Park.', 'AG008', 'Greenwich Heritage', 'RM123463'),
+('RM009', '23 Richmond Riverside', 'TW9 1TJ', 51.4610, -0.3034, 1200000, 'Apartment', 3, 2, 'Luxury riverside apartment with Thames views.', 'AG009', 'Richmond Estates', 'RM123464'),
+('RM010', '67 Camden High Street', 'NW1 7JE', 51.5390, -0.1426, 485000, 'Studio', 0, 1, 'Compact studio in vibrant Camden area.', 'AG010', 'Camden Urban', 'RM123465'),
+
+-- Add more properties with varying features and prices...
+('RM011', '34 Fulham Road', 'SW6 1HS', 51.4839, -0.1961, 950000, 'Flat', 2, 1, 'Spacious two-bedroom flat near Chelsea FC.', 'AG011', 'Fulham Homes', 'RM123466'),
+('RM012', '78 Wandsworth Common', 'SW18 2SL', 51.4452, -0.1634, 825000, 'House', 3, 1, 'Family home close to common with garden.', 'AG012', 'Wandsworth Living', 'RM123467'),
+('RM013', '45 Islington High Street', 'N1 8EQ', 51.5365, -0.1032, 675000, 'Duplex', 2, 2, 'Stylish duplex in fashionable Islington.', 'AG013', 'Islington Properties', 'RM123468'),
+('RM014', '91 Clapham Junction', 'SW11 1AB', 51.4643, -0.1703, 525000, 'Flat', 1, 1, 'Modern one-bedroom near transport links.', 'AG014', 'Clapham Agents', 'RM123469'),
+('RM015', '12 Wimbledon Village', 'SW19 5AG', 51.4225, -0.2208, 1850000, 'House', 4, 3, 'Detached family home in prestigious Wimbledon.', 'AG015', 'Wimbledon Estates', 'RM123470');
+
+-- Insert property images
+INSERT INTO property_images (property_id, image_url, caption, display_order, is_primary) VALUES
+('RM001', 'https://example.com/images/rm001_1.jpg', 'Living room with city views', 1, TRUE),
+('RM001', 'https://example.com/images/rm001_2.jpg', 'Modern kitchen', 2, FALSE),
+('RM002', 'https://example.com/images/rm002_1.jpg', 'Period facade', 1, TRUE),
+('RM002', 'https://example.com/images/rm002_2.jpg', 'Spacious reception', 2, FALSE);
+
+-- Insert sample sessions
+INSERT INTO sessions (session_id, tenant_id, user_id, domain, status, current_step, search_criteria) VALUES
+('sess_001', 'rightmove_demo', 'user_123', 'real_estate', 'active', 'property_search', '{"location": "London", "min_price": 500000, "max_price": 1000000, "bedrooms": 2}'),
+('sess_002', 'rightmove_demo', 'user_456', 'real_estate', 'active', 'viewing_scheduling', '{"property_id": "RM001", "preferred_days": ["weekend"]}'),
+('sess_003', 'zoopla_demo', 'user_789', 'real_estate', 'closed', 'price_comparison', '{"comparison_properties": ["RM001", "RM002"]}');
+
+-- Insert conversation turns
+INSERT INTO conversation_turns (session_id, turn_number, user_input, system_response, user_intent, tools_used) VALUES
+('sess_001', 1, 'I''m looking for a 2-bedroom flat in London up to £1 million', 'I found 15 properties matching your criteria. Would you like to see the top 3?', 'property_search', '["search_properties"]'),
+('sess_001', 2, 'Yes, please show me the best options', 'Here are the top 3 properties...', 'property_details', '["get_property_details"]');

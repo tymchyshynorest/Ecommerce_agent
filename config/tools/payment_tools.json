@@ -1,0 +1,153 @@
+{
+    "tools": [
+      {
+        "tool_name": "calculate_mortgage",
+        "description": "Calculate mortgage payments based on property price and deposit",
+        "parameters": {
+          "property_price": {
+            "type": "number",
+            "description": "Total property price in GBP",
+            "required": true
+          },
+          "deposit": {
+            "type": "number",
+            "description": "Deposit amount in GBP",
+            "required": true
+          },
+          "interest_rate": {
+            "type": "number",
+            "description": "Annual interest rate percentage",
+            "required": false,
+            "default": 4.5
+          },
+          "term_years": {
+            "type": "integer",
+            "description": "Mortgage term in years",
+            "required": false,
+            "default": 25
+          }
+        },
+        "returns": {
+          "loan_amount": "total amount to be borrowed",
+          "monthly_payment": "estimated monthly payment amount",
+          "total_interest": "total interest over loan term",
+          "total_repayment": "total amount to be repaid"
+        },
+        "required_permissions": ["mortgage_calculation"],
+        "domain_support": ["real_estate"]
+      },
+      {
+        "tool_name": "process_payment",
+        "description": "Process payment for orders or services",
+        "parameters": {
+          "amount": {
+            "type": "number",
+            "description": "Payment amount in GBP",
+            "required": true
+          },
+          "payment_method": {
+            "type": "string",
+            "description": "Payment method to use",
+            "required": true
+          },
+          "order_reference": {
+            "type": "string",
+            "description": "Reference for the order being paid",
+            "required": true
+          },
+          "billing_address": {
+            "type": "object",
+            "description": "Billing address information",
+            "required": false,
+            "properties": {
+              "line1": "string",
+              "line2": "string",
+              "city": "string",
+              "postcode": "string"
+            }
+          }
+        },
+        "returns": {
+          "payment_id": "unique payment identifier",
+          "status": "payment processing status",
+          "confirmation_code": "payment confirmation code",
+          "processed_at": "timestamp of payment processing"
+        },
+        "required_permissions": ["payment_processing"],
+        "domain_support": ["real_estate", "food_delivery"]
+      },
+      {
+        "tool_name": "check_affordability",
+        "description": "Check property affordability based on income and expenses",
+        "parameters": {
+          "annual_income": {
+            "type": "number",
+            "description": "Gross annual income in GBP",
+            "required": true
+          },
+          "monthly_commitments": {
+            "type": "number",
+            "description": "Total monthly financial commitments",
+            "required": false,
+            "default": 0
+          },
+          "deposit_available": {
+            "type": "number",
+            "description": "Available deposit amount",
+            "required": false,
+            "default": 0
+          },
+          "interest_rate": {
+            "type": "number",
+            "description": "Expected mortgage interest rate",
+            "required": false,
+            "default": 4.5
+          }
+        },
+        "returns": {
+          "affordable_price_range": "suggested property price range",
+          "maximum_loan_amount": "maximum recommended loan amount",
+          "estimated_monthly_payment": "estimated monthly mortgage payment",
+          "income_multiple": "income multiple used for calculation"
+        },
+        "required_permissions": ["affordability_check"],
+        "domain_support": ["real_estate"]
+      },
+      {
+        "tool_name": "calculate_delivery_fee",
+        "description": "Calculate delivery fees for food orders",
+        "parameters": {
+          "restaurant_id": {
+            "type": "string",
+            "description": "ID of the restaurant",
+            "required": true
+          },
+          "delivery_address": {
+            "type": "string",
+            "description": "Delivery destination address",
+            "required": true
+          },
+          "order_amount": {
+            "type": "number",
+            "description": "Total order amount before delivery",
+            "required": false,
+            "default": 0
+          },
+          "order_time": {
+            "type": "string",
+            "description": "Time of order placement",
+            "required": false
+          }
+        },
+        "returns": {
+          "delivery_fee": "calculated delivery fee amount",
+          "minimum_order": "minimum order amount for delivery",
+          "estimated_delivery_time": "estimated delivery duration",
+          "service_fee": "any additional service fees"
+        },
+        "required_permissions": ["delivery_calculation"],
+        "domain_support": ["food_delivery"]
+      }
+    ],
+    "version": "1.0.0"
+  }

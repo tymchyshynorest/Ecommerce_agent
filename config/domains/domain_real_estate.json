@@ -1,0 +1,365 @@
+{
+    "domain": "real_estate",
+    "version": "2.0",
+    "description": "Complete Rightmove/Zoopla equivalent voice assistant",
+    "supported_languages": ["en", "hi", "ar"],
+    "default_language": "en",
+    
+    "business_keywords": [
+      "buy", "rent", "sell", "property", "apartment", "villa", "house", "flat",
+      "bedroom", "bathroom", "price", "location", "area", "viewing", "offer",
+      "valuation", "sold", "price history", "market", "agent", "broker",
+      "mortgage", "loan", "investment", "yield", "schools", "transport",
+      "crime", "amenities", "furnished", "parking", "garden", "pool",
+      "new build", "commercial", "auction", "shared ownership", "help to buy",
+      "leasehold", "freehold", "service charge", "council tax", "epc", "school map", "school"
+    ],
+  
+    "intent_mappings": {
+      "property_search_buy": {
+        "action": "search_properties",
+        "transaction_type": "buy",
+        "required_slots": ["location"],
+        "optional_slots": ["property_type", "bedrooms", "min_price", "max_price", "amenities"],
+        "response_template": "search_results"
+      },
+  
+      "property_search_rent": {
+        "action": "search_properties", 
+        "transaction_type": "rent",
+        "required_slots": ["location"],
+        "optional_slots": ["property_type", "bedrooms", "min_price", "max_price", "furnished"],
+        "response_template": "search_results"
+      },
+  
+      "property_valuation": {
+        "action": "get_property_valuation",
+        "required_slots": ["location", "property_type", "bedrooms"],
+        "optional_slots": ["condition", "amenities", "size_sqft"],
+        "response_template": "valuation_result"
+      },
+  
+      "sold_prices_search": {
+        "action": "get_sold_prices",
+        "required_slots": ["location"],
+        "optional_slots": ["property_type", "bedrooms", "timeframe"],
+        "response_template": "sold_prices_result"
+      },
+  
+      "area_schools_search": {
+        "action": "get_area_insights",
+        "insight_type": "schools",
+        "required_slots": ["location"],
+        "optional_slots": ["school_type", "ofsted_rating"],
+        "response_template": "schools_result"
+      },
+  
+      "area_transport_search": {
+        "action": "get_area_insights", 
+        "insight_type": "transport",
+        "required_slots": ["location"],
+        "optional_slots": ["transport_type"],
+        "response_template": "transport_result"
+      },
+  
+      "area_crime_search": {
+        "action": "get_area_insights",
+        "insight_type": "crime",
+        "required_slots": ["location"],
+        "response_template": "crime_result"
+      },
+  
+      "property_price_history": {
+        "action": "get_price_history",
+        "required_slots": ["property_id"],
+        "response_template": "price_history_result"
+      },
+  
+      "time_on_market": {
+        "action": "get_market_analytics",
+        "analytics_type": "time_on_market",
+        "required_slots": ["property_id"],
+        "response_template": "time_on_market_result"
+      },
+  
+      "schedule_viewing": {
+        "action": "schedule_viewing",
+        "required_slots": ["property_id", "preferred_date"],
+        "optional_slots": ["preferred_time", "contact_method"],
+        "response_template": "viewing_scheduled"
+      },
+  
+      "virtual_tour_request": {
+        "action": "get_virtual_tour",
+        "required_slots": ["property_id"],
+        "response_template": "virtual_tour_available"
+      },
+  
+      "make_offer": {
+        "action": "submit_offer",
+        "required_slots": ["property_id", "offer_amount"],
+        "optional_slots": ["offer_conditions", "move_in_date"],
+        "response_template": "offer_submitted"
+      },
+  
+      "offer_status": {
+        "action": "check_offer_status",
+        "required_slots": ["property_id"],
+        "response_template": "offer_status_result"
+      },
+  
+      "mortgage_calculation": {
+        "action": "calculate_mortgage",
+        "required_slots": ["property_price"],
+        "optional_slots": ["deposit_amount", "mortgage_term", "interest_rate"],
+        "response_template": "mortgage_calculated"
+      },
+  
+      "mortgage_rates": {
+        "action": "get_mortgage_rates",
+        "optional_slots": ["mortgage_type", "loan_to_value"],
+        "response_template": "mortgage_rates_result"
+      },
+  
+      "affordability_check": {
+        "action": "check_affordability", 
+        "required_slots": ["annual_income"],
+        "optional_slots": ["existing_commitments", "deposit_amount"],
+        "response_template": "affordability_result"
+      },
+  
+      "find_agents": {
+        "action": "search_agents",
+        "optional_slots": ["location", "specialization", "customer_rating"],
+        "response_template": "agents_found"
+      },
+  
+      "agent_reviews": {
+        "action": "get_agent_reviews",
+        "required_slots": ["agent_id"],
+        "response_template": "agent_reviews_result"
+      },
+  
+      "new_homes_search": {
+        "action": "search_developments",
+        "required_slots": ["location"],
+        "optional_slots": ["developer", "completion_date", "price_range"],
+        "response_template": "new_homes_result"
+      },
+  
+      "commercial_search": {
+        "action": "search_commercial",
+        "required_slots": ["location", "commercial_type"],
+        "optional_slots": ["size_sqft", "price_range", "lease_type"],
+        "response_template": "commercial_results"
+      },
+  
+      "shared_ownership_search": {
+        "action": "search_scheme_properties",
+        "scheme_type": "shared_ownership",
+        "required_slots": ["location"],
+        "optional_slots": ["maximum_share", "price_range"],
+        "response_template": "scheme_properties_result"
+      },
+  
+      "help_to_buy_search": {
+        "action": "search_scheme_properties", 
+        "scheme_type": "help_to_buy",
+        "required_slots": ["location"],
+        "optional_slots": ["price_range"],
+        "response_template": "scheme_properties_result"
+      },
+  
+      "auction_properties": {
+        "action": "search_auction_properties",
+        "required_slots": ["location"],
+        "optional_slots": ["auction_date", "guide_price"],
+        "response_template": "auction_properties_result"
+      },
+  
+      "international_search": {
+        "action": "search_international",
+        "required_slots": ["country"],
+        "optional_slots": ["region", "property_type", "price_range"],
+        "response_template": "international_results"
+      },
+  
+      "create_property_alert": {
+        "action": "create_alert",
+        "required_slots": ["search_criteria"],
+        "optional_slots": ["notification_frequency", "price_change_alerts"],
+        "response_template": "alert_created"
+      },
+  
+      "rental_yield_calculation": {
+        "action": "calculate_rental_yield",
+        "required_slots": ["property_price", "estimated_rent"],
+        "response_template": "rental_yield_result"
+      },
+  
+      "investment_analysis": {
+        "action": "analyze_investment",
+        "required_slots": ["property_id"],
+        "optional_slots": ["holding_period", "expected_appreciation"],
+        "response_template": "investment_analysis_result"
+      },
+  
+      "market_reports": {
+        "action": "get_market_reports",
+        "optional_slots": ["location", "report_type", "timeframe"],
+        "response_template": "market_reports_result"
+      },
+  
+      "property_news": {
+        "action": "get_property_news",
+        "optional_slots": ["location", "news_category"],
+        "response_template": "property_news_result"
+      },
+  
+      "saved_searches": {
+        "action": "manage_saved_searches",
+        "operation": "list",
+        "response_template": "saved_searches_list"
+      },
+  
+      "favorites_list": {
+        "action": "manage_favorites", 
+        "operation": "list",
+        "response_template": "favorites_list"
+      },
+  
+      "add_to_favorites": {
+        "action": "manage_favorites",
+        "operation": "add",
+        "required_slots": ["property_id"],
+        "response_template": "added_to_favorites"
+      },
+  
+      "remove_from_favorites": {
+        "action": "manage_favorites",
+        "operation": "remove", 
+        "required_slots": ["property_id"],
+        "response_template": "removed_from_favorites"
+      }
+    },
+  
+    "slot_definitions": {
+      "location": {
+        "type": "string",
+        "required": true,
+        "examples": ["London", "Manchester", "Dubai Marina", "Central London"]
+      },
+      "property_type": {
+        "type": "string", 
+        "values": ["apartment", "house", "villa", "flat", "bungalow", "studio"]
+      },
+      "bedrooms": {
+        "type": "number",
+        "range": [1, 10]
+      },
+      "min_price": {
+        "type": "number"
+      },
+      "max_price": {
+        "type": "number" 
+      },
+      "property_id": {
+        "type": "string"
+      },
+      "amenities": {
+        "type": "array",
+        "values": ["parking", "garden", "pool", "gym", "concierge", "security"]
+      },
+      "furnished": {
+        "type": "boolean"
+      },
+      "transaction_type": {
+        "type": "string",
+        "values": ["buy", "rent"]
+      },
+      "preferred_date": {
+        "type": "date"
+      },
+      "preferred_time": {
+        "type": "string"
+      },
+      "offer_amount": {
+        "type": "number"
+      },
+      "property_price": {
+        "type": "number"
+      },
+      "deposit_amount": {
+        "type": "number"
+      },
+      "annual_income": {
+        "type": "number"
+      },
+      "country": {
+        "type": "string"
+      }
+    },
+  
+    "response_templates": {
+      "en": {
+        "search_results": "I found {count} properties for {transaction_type} in {location}. {top_properties}",
+        "valuation_result": "Based on current market data, your property is estimated to be worth {valuation_amount}",
+        "sold_prices_result": "Recent sales in {location} show an average price of {average_price}. {trend_indicator}",
+        "schools_result": "There are {school_count} schools in {location}. {outstanding_count} are rated Outstanding",
+        "transport_result": "{location} has excellent transport links including {tube_stations} tube stations and {bus_routes} bus routes",
+        "crime_result": "The crime rate in {location} is {crime_level} compared to the national average",
+        "viewing_scheduled": "Your viewing has been scheduled for {date} at {time}. Confirmation sent to your email",
+        "offer_submitted": "Your offer of {offer_amount} has been submitted to the agent. They typically respond within {response_time}",
+        "mortgage_calculated": "For a property price of {property_price} with a {deposit_percent} deposit, your monthly payment would be {monthly_payment}",
+        "affordability_result": "Based on your income of {annual_income}, you could afford a property up to {max_affordable_price}",
+        "alert_created": "I've created an alert for properties matching your criteria. You'll receive notifications when new properties are listed",
+        "missing_location": "Which location are you interested in?",
+        "missing_property_type": "What type of property are you looking for? Apartment, house, or villa?",
+        "missing_bedrooms": "How many bedrooms do you need?",
+        "missing_budget": "What's your budget range?"
+      },
+      "hi": {
+        "search_results": "मुझे {location} में {transaction_type} के लिए {count} संपत्तियां मिलीं",
+        "valuation_result": "वर्तमान बाजार डेटा के आधार पर, आपकी संपत्ति का अनुमानित मूल्य {valuation_amount} है",
+        "sold_prices_result": "{location} में हाल की बिक्री औसत मूल्य {average_price} दिखाती है",
+        "viewing_scheduled": "आपका दौरा {date} को {time} बजे निर्धारित किया गया है",
+        "missing_location": "आप किस स्थान में रुचि रखते हैं?",
+        "missing_budget": "आपका बजट रेंज क्या है?"
+      },
+      "ar": {
+        "search_results": "لقد وجدت {count} عقار في {location} لل{transaction_type}",
+        "valuation_result": "بناءً على بيانات السوق الحالية، تقدر قيمة عقارك بـ {valuation_amount}",
+        "sold_prices_result": "تظهر المبيعات الحديثة في {location} متوسط سعر {average_price}",
+        "viewing_scheduled": "تم جدولة معاينتك في {date} الساعة {time}",
+        "missing_location": "ما الموقع الذي تهتم به؟",
+        "missing_budget": "ما هو نطاق ميزانيتك؟"
+      }
+    },
+  
+    "content_moderation": {
+      "enabled": true,
+      "provider": "openai",
+      "blocked_categories": ["hate", "harassment", "self-harm", "sexual", "violence"],
+      "safety_responses": {
+        "en": "This content violates our safety policy. Please rephrase your request.",
+        "hi": "यह सामग्री हमारी सुरक्षा नीति का उल्लंघन करती है। कृपया अपना अनुरोध फिर से लिखें।",
+        "ar": "هذا المحتوى ينتهك سياسة السلامة الخاصة بنا. يرجى إعادة صياغة طلبك."
+      }
+    },
+  
+    "confidence_threshold": 0.7,
+    
+    "clarification_flows": {
+      "property_search": {
+        "missing_location": "Which location are you looking in?",
+        "missing_property_type": "What type of property? Apartment, house, or villa?",
+        "missing_bedrooms": "How many bedrooms do you need?",
+        "missing_budget": "What's your price range?"
+      },
+      "property_valuation": {
+        "missing_location": "Where is the property located?",
+        "missing_property_type": "What type of property is it?",
+        "missing_bedrooms": "How many bedrooms does it have?"
+      }
+    }
+  }
